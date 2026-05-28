@@ -1,0 +1,247 @@
+/* =========================================
+   甲虫王者！熱血じゃんけんバトル CSS
+========================================= */
+
+body {
+    background-color: #1a4314; 
+    color: #ffffff;
+    font-family: 'Arial Black', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.battle-stage {
+    background-color: #2c5e1e;
+    border: 5px solid #ffcc00; 
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 800px; 
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+}
+
+h1 {
+    color: #ffcc00;
+    text-shadow: 2px 2px 4px #000000;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* ★NEW★ BGMボタンのデザイン */
+.bgm-btn {
+    background-color: #333333;
+    color: white;
+    border: 2px solid #ffcc00;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+.bgm-btn:hover {
+    background-color: #555555;
+    transform: scale(1.05);
+}
+
+.status-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+.status-box {
+    width: 45%;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+}
+.hp-bar-bg {
+    background-color: #555;
+    width: 100%;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.hp-bar {
+    background-color: #00ff00;
+    width: 100%; 
+    height: 100%;
+    transition: width 0.5s ease-in-out, background-color 0.3s;
+}
+
+.battle-image {
+    width: 100%;
+    max-width: 600px; 
+    height: auto;
+    border: 5px solid #ffcc00;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    transition: all 0.3s ease; 
+    margin: 10px auto;
+    display: block;
+}
+
+.result-display {
+    font-size: 24px; 
+    color: #ffcc00;
+    text-shadow: 2px 2px 4px #000000;
+    margin: 20px 0;
+    font-weight: bold;
+    min-height: 60px;
+}
+
+.btn {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    transition: 0.2s;
+}
+.btn:hover { transform: scale(1.1); }
+.btn-gu { background-color: #ff5555; color: white; }
+.btn-choki { background-color: #55aaff; color: white; }
+.btn-pa { background-color: #55ff55; color: black; }
+
+.giant-emoji {
+    font-size: 150px;
+    margin: 50px 0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+.flash-text {
+    color: #ff3333;
+    font-size: 40px;
+    text-shadow: 2px 2px 10px #ffffff;
+    animation: flash 0.1s infinite alternate;
+}
+@keyframes flash {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.effect-gu { animation: ganganSmash 0.15s infinite alternate; }
+@keyframes ganganSmash {
+    0% { transform: translateY(-80px) scale(1.1); text-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+    100% { transform: translateY(60px) scale(0.9); text-shadow: 0 0 80px red; }
+}
+.effect-choki { animation: slash 0.2s infinite alternate; }
+@keyframes slash {
+    0% { transform: translateX(-30px) rotate(-20deg); }
+    100% { transform: translateX(30px) rotate(20deg); }
+}
+.effect-pa { animation: spin 0.5s linear infinite; }
+@keyframes spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.effect-critical {
+    animation: criticalShake 0.5s infinite;
+    box-shadow: 0 0 30px #ff0000, 0 0 50px #ffaa00 !important;
+    border-color: #ff0000 !important;
+}
+@keyframes criticalShake {
+    0% { transform: translate(3px, 2px) rotate(0deg) scale(1.1); }
+    20% { transform: translate(-3px, -4px) rotate(-1deg) scale(1.1); }
+    40% { transform: translate(-5px, 0px) rotate(1deg) scale(1.1); }
+    60% { transform: translate(5px, 4px) rotate(0deg) scale(1.1); }
+    80% { transform: translate(-3px, -2px) rotate(1deg) scale(1.1); }
+    100% { transform: translate(3px, -4px) rotate(-1deg) scale(1.1); }
+}
+.effect-victory {
+    animation: victoryGlow 2s infinite alternate;
+    border-color: #ffffff !important;
+}
+@keyframes victoryGlow {
+    0% { box-shadow: 0 0 10px #ffcc00; transform: scale(1); }
+    100% { box-shadow: 0 0 60px #ffff00, 0 0 80px #ffffff; transform: scale(1.05); }
+}
+.effect-defeat {
+    filter: grayscale(80%) sepia(30%); 
+    animation: defeatSink 2s forwards;
+    border-color: #333333 !important;
+    box-shadow: none !important;
+}
+@keyframes defeatSink {
+    0% { transform: scale(1); }
+    100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.hidden { display: none !important; }
+
+.history-stage {
+    background-color: #3e2723; /* 木の板のような色 */
+    border: 5px solid #8d6e63;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 20px auto 0;
+    box-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+
+.history-stage h2 {
+    color: #ffcc00;
+    font-size: 24px;
+    margin-top: 0;
+    border-bottom: 2px dashed #8d6e63;
+    padding-bottom: 10px;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    text-align: left;
+}
+
+/* 1件分の戦歴データ（付箋のようなデザイン） */
+.history-item {
+    background-color: #fff9c4; /* 古い紙のような色 */
+    color: #333;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #ffcc00;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-text {
+    flex-grow: 1;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.history-memo {
+    width: 100%;
+    margin-top: 10px;
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.history-btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.history-btn {
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn-update { background-color: #4caf50; color: white; }
+.btn-delete { background-color: #f44336; color: white; }
